@@ -23,7 +23,7 @@ use Slim::Utils::Cache;
 use Slim::Utils::Prefs;
 
 my $prefs = preferences('plugin.albumflow');
-$prefs->init({ library => '', theme => '', lang => '', idle => '', colors => '1', hacolor => '' });
+$prefs->init({ library => '', theme => '', lang => '', idle => '', colors => '1', hacolor => '', libpicker => '', homebtn => '' });
 
 my $log = Slim::Utils::Log->addLogCategory({
 	category     => 'plugin.albumflow',
@@ -224,7 +224,7 @@ sub _tidalRadio {
 # albumflow prefs: the settings the page needs at start (URL parameters override them)
 sub _prefs {
 	my $request = shift;
-	$request->addResult($_ => $prefs->get($_) // '') for qw(library theme lang idle colors hacolor);
+	$request->addResult($_ => $prefs->get($_) // '') for qw(library libpicker homebtn theme lang idle colors hacolor);
 	$request->setStatusDone;
 }
 

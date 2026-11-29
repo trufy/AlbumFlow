@@ -26,6 +26,14 @@ PLUGIN_ALBUMFLOW_LIBRARY_ALL
 	DE	Alle Titel
 	EN	All tracks
 
+PLUGIN_ALBUMFLOW_LIBPICKER
+	DE	Bibliotheksauswahl anzeigen
+	EN	Show library picker
+
+PLUGIN_ALBUMFLOW_LIBPICKER_DESC
+	DE	Zeigt neben der Quelle ein Menü mit deinen virtuellen Bibliotheken (z. B. nach Ordnern), um „Meine Musik“ und „Alle“ direkt in AlbumFlow einzuschränken. Die Wahl gilt pro Gerät, die Bibliothek oben bleibt der Standard. Nur sichtbar, wenn es virtuelle Bibliotheken gibt.
+	EN	Shows a menu with your virtual libraries (e.g. folder based) next to the source, to narrow "My Music" and "All" right in AlbumFlow. The choice is remembered per device; the library above stays the default. Only shown when virtual libraries exist.
+
 PLUGIN_ALBUMFLOW_THEME
 	DE	Design
 	EN	Theme
@@ -62,6 +70,14 @@ PLUGIN_ALBUMFLOW_LANG_AUTO
 	DE	Wie der Browser
 	EN	Same as the browser
 
+PLUGIN_ALBUMFLOW_HOMEBTN
+	DE	Knopf „Lyrion öffnen“
+	EN	"Open Lyrion" button
+
+PLUGIN_ALBUMFLOW_HOMEBTN_DESC
+	DE	Das Haus-Symbol oben wechselt zur normalen Lyrion-Oberfläche. Für Tablets im Kiosk-Betrieb (z. B. in einer Web-App-Hülle) ausschalten, damit niemand versehentlich AlbumFlow verlässt (in der Adresse: ?home=0).
+	EN	The house icon at the top switches to the regular Lyrion interface. Turn it off for tablets in kiosk use (e.g. in a web app wrapper) so nobody leaves AlbumFlow by accident (in the address: ?home=0).
+
 PLUGIN_ALBUMFLOW_IDLE
 	DE	Bildschirmschoner (Sekunden)
 	EN	Screensaver (seconds)
@@ -71,8 +87,8 @@ PLUGIN_ALBUMFLOW_IDLE_DESC
 	EN	While music plays and nobody touches the device, the large now-playing view opens after this many seconds. 0 = off, empty = default (Home Assistant 30, otherwise off).
 
 PLUGIN_ALBUMFLOW_URL_NOTE
-	DE	Für einzelne Geräte lassen sich diese Einstellungen in der Adresse überschreiben: ?theme=ha|light|dark, ?lang=en, ?idle=60, ?colors=0, ?color=blue, und ?player=Name wählt den Player vor.
-	EN	For a single device these settings can be overridden in the address: ?theme=ha|light|dark, ?lang=en, ?idle=60, ?colors=0, ?color=blue, and ?player=Name preselects the player.
+	DE	Für einzelne Geräte lassen sich diese Einstellungen in der Adresse überschreiben: ?theme=ha|light|dark, ?lang=en, ?idle=60, ?colors=0, ?color=blue, ?library=Name (Bibliothek), ?libraries=1 (Bibliotheksauswahl), ?home=0 (ohne Lyrion-Knopf), und ?player=Name wählt den Player vor.
+	EN	For a single device these settings can be overridden in the address: ?theme=ha|light|dark, ?lang=en, ?idle=60, ?colors=0, ?color=blue, ?library=Name, ?libraries=1 (library picker), ?home=0 (no Lyrion button), and ?player=Name preselects the player.
 
 PLUGIN_ALBUMFLOW_COLORS
 	DE	Farben aus dem Cover

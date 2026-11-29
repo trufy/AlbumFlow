@@ -13,6 +13,13 @@
 		</select>
 	[% END %]
 
+	[% WRAPPER setting title="PLUGIN_ALBUMFLOW_LIBPICKER" desc="PLUGIN_ALBUMFLOW_LIBPICKER_DESC" %]
+		<select class="stdedit" name="pref_libpicker" id="libpicker">
+			<option value="" [% IF prefs.pref_libpicker != '1' %]selected[% END %]>[% "OFF" | string %]</option>
+			<option value="1" [% IF prefs.pref_libpicker == '1' %]selected[% END %]>[% "ON" | string %]</option>
+		</select>
+	[% END %]
+
 	[% WRAPPER setting title="PLUGIN_ALBUMFLOW_THEME" desc="PLUGIN_ALBUMFLOW_THEME_DESC" %]
 		<select class="stdedit" name="pref_theme" id="theme">
 			<option value="" [% IF !prefs.pref_theme || prefs.pref_theme == 'auto' %]selected[% END %]>[% "PLUGIN_ALBUMFLOW_THEME_AUTO" | string %]</option>
@@ -46,6 +53,13 @@
 			<option value="" [% IF !prefs.pref_lang %]selected[% END %]>[% "PLUGIN_ALBUMFLOW_LANG_AUTO" | string %]</option>
 			<option value="en" [% IF prefs.pref_lang == 'en' %]selected[% END %]>English</option>
 			<option value="de" [% IF prefs.pref_lang == 'de' %]selected[% END %]>Deutsch</option>
+		</select>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_ALBUMFLOW_HOMEBTN" desc="PLUGIN_ALBUMFLOW_HOMEBTN_DESC" %]
+		<select class="stdedit" name="pref_homebtn" id="homebtn">
+			<option value="" [% IF prefs.pref_homebtn != '0' %]selected[% END %]>[% "ON" | string %]</option>
+			<option value="0" [% IF prefs.pref_homebtn == '0' %]selected[% END %]>[% "OFF" | string %]</option>
 		</select>
 	[% END %]
 

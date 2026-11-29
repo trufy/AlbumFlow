@@ -1,21 +1,21 @@
 <?xml version="1.0"?>
 <extensions>
 	<details>
-		<title lang="EN">AlbumFlow (beta)</title>
+		<title lang="EN">AlbumFlow</title>
 	</details>
 	<plugins>
-		<plugin name="AlbumFlow" version="0.9.12" minTarget="8.0" maxTarget="*">
-			<title lang="EN">AlbumFlow (beta)</title>
-			<title lang="DE">AlbumFlow (Beta)</title>
+		<plugin name="AlbumFlow" version="1.0.0" minTarget="8.0" maxTarget="*">
+			<title lang="EN">AlbumFlow</title>
+			<title lang="DE">AlbumFlow</title>
 			<desc lang="EN">Touch-friendly web interface with a 3D album flow. Open http://&lt;server&gt;:9000/AlbumFlow/ after installing.</desc>
 			<desc lang="DE">Touch-Oberfläche mit 3D-Albumansicht. Nach der Installation unter http://&lt;server&gt;:9000/AlbumFlow/ aufrufen.</desc>
-			<changes lang="EN">0.9.12: Radio as a source with flags for countries and languages and cover mosaics for folders; search also finds song titles (shows the albums containing them); play next / add a single track (⋯ in the track list); Back tiles and browser back in service and radio folders; AlbumFlow entry in the Material menu (Settings) and under Extras in the classic web UI, plus a house button back to Lyrion; faster reopening of lists.</changes>
-			<changes lang="DE">0.9.12: Radio als Quelle mit Flaggen für Länder und Sprachen und Mosaik-Covern für Ordner; die Suche findet auch Songtitel (zeigt die Alben dazu); einzelnen Titel als Nächstes spielen / anhängen (⋯ in der Titelliste); Zurück-Kacheln und Browser-Zurück in Dienst- und Radio-Ordnern; AlbumFlow-Eintrag im Material-Menü (Einstellungen) und unter Extras in der klassischen Oberfläche, dazu ein Haus-Knopf zurück zu Lyrion; Listen öffnen schneller.</changes>
+			<changes lang="EN">1.0: first stable version. Search now gives the same results as Material's library search (albums, song titles, artists; accents and apostrophe variants no longer matter); optional library picker in the header to switch virtual libraries per device; the "Open Lyrion" house button can be turned off for kiosk tablets (setting or ?home=0).</changes>
+			<changes lang="DE">1.0: erste stabile Version. Die Suche liefert dieselben Treffer wie die Bibliothekssuche in Material (Alben, Songtitel, Künstler; Akzente und Apostroph-Varianten spielen keine Rolle mehr); optionale Bibliotheksauswahl oben, um pro Gerät zwischen virtuellen Bibliotheken zu wechseln; der Haus-Knopf „Lyrion öffnen“ lässt sich für Kiosk-Tablets ausschalten (Einstellung oder ?home=0).</changes>
 			<creator>Stephane Duvoisin</creator>
 			<category>misc</category>
 			<link>https://github.com/trufy/AlbumFlow</link>
-			<url>https://github.com/trufy/AlbumFlow/releases/download/v0.9.12/AlbumFlow-0.9.12.zip</url>
-			<sha>8ad564e7fa09f73643f633c92882215afb62de11</sha>
+			<url>https://github.com/trufy/AlbumFlow/releases/download/v1.0.0/AlbumFlow-1.0.0.zip</url>
+			<sha>1d5379840cd93ef5ee83a7b6cc1e6cb9ced8fc6f</sha>
 		</plugin>
 	</plugins>
 </extensions>
