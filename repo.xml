@@ -4,18 +4,18 @@
 		<title lang="EN">AlbumFlow</title>
 	</details>
 	<plugins>
-		<plugin name="AlbumFlow" version="1.0.0" minTarget="8.0" maxTarget="*">
+		<plugin name="AlbumFlow" version="1.1.0" minTarget="8.0" maxTarget="*">
 			<title lang="EN">AlbumFlow</title>
 			<title lang="DE">AlbumFlow</title>
 			<desc lang="EN">Touch-friendly web interface with a 3D album flow. Open http://&lt;server&gt;:9000/AlbumFlow/ after installing.</desc>
 			<desc lang="DE">Touch-Oberfläche mit 3D-Albumansicht. Nach der Installation unter http://&lt;server&gt;:9000/AlbumFlow/ aufrufen.</desc>
-			<changes lang="EN">1.0: first stable version. Search now gives the same results as Material's library search (albums, song titles, artists; accents and apostrophe variants no longer matter); optional library picker in the header to switch virtual libraries per device; the "Open Lyrion" house button can be turned off for kiosk tablets (setting or ?home=0).</changes>
-			<changes lang="DE">1.0: erste stabile Version. Die Suche liefert dieselben Treffer wie die Bibliothekssuche in Material (Alben, Songtitel, Künstler; Akzente und Apostroph-Varianten spielen keine Rolle mehr); optionale Bibliotheksauswahl oben, um pro Gerät zwischen virtuellen Bibliotheken zu wechseln; der Haus-Knopf „Lyrion öffnen“ lässt sich für Kiosk-Tablets ausschalten (Einstellung oder ?home=0).</changes>
+			<changes lang="EN">1.1: heart button for Spotify (SpotOn 4.1+) and Qobuz tracks, like for TIDAL; Spotify song radio with SpotOn 4.1+ (radio button on Spotify tracks and in now playing); Qobuz: album and track names show title and artist properly, the collection starts with favourites, genre folders get real cover mosaics, the service search entry no longer shows up as a collection.</changes>
+			<changes lang="DE">1.1: Herz-Knopf auch für Spotify- (SpotOn 4.1+) und Qobuz-Titel, wie bei TIDAL; Spotify-Titelradio mit SpotOn 4.1+ (Radio-Knopf bei Spotify-Titeln und in der Wiedergabe-Ansicht); Qobuz: Album- und Titelnamen zeigen Titel und Künstler sauber getrennt, die Sammlung startet mit den Favoriten, Genre-Ordner zeigen echte Cover-Mosaike, der Suche-Eintrag des Dienstes erscheint nicht mehr als Sammlung.</changes>
 			<creator>Stephane Duvoisin</creator>
 			<category>misc</category>
 			<link>https://github.com/trufy/AlbumFlow</link>
-			<url>https://github.com/trufy/AlbumFlow/releases/download/v1.0.0/AlbumFlow-1.0.0.zip</url>
-			<sha>1d5379840cd93ef5ee83a7b6cc1e6cb9ced8fc6f</sha>
+			<url>https://github.com/trufy/AlbumFlow/releases/download/v1.1.0/AlbumFlow-1.1.0.zip</url>
+			<sha>14694bfa6ac5ad73f493403add5e8fda019bc290</sha>
 		</plugin>
 	</plugins>
 </extensions>

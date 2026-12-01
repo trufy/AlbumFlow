@@ -14,6 +14,8 @@ package Plugins::AlbumFlow::Plugin;
 #       heart: favourite state of a TIDAL track, optionally add/remove it (also answers ai:0|1)
 #   <player> albumflow tidalai ids:<id,...>
 #       which of these TIDAL tracks are flagged as AI generated
+#   <player> albumflow svcfav svc:spotify|qobuz id:<track id> [set:0|1]
+#       heart for Spotify (SpotOn 4.1+, Liked Songs) and Qobuz (favourite tracks)
 
 use strict;
 use base qw(Slim::Plugin::Base);
@@ -58,6 +60,83 @@ sub initPlugin {
 	Slim::Control::Request::addDispatch(['albumflow', 'tidalradio'], [1, 0, 1, \&_tidalRadio]);
 	Slim::Control::Request::addDispatch(['albumflow', 'tidalfav'], [1, 0, 1, \&_tidalFav]);
 	Slim::Control::Request::addDispatch(['albumflow', 'tidalai'], [1, 1, 1, \&_tidalAi]);
+	Slim::Control::Request::addDispatch(['albumflow', 'svcfav'], [1, 0, 1, \&_svcFav]);
+}
+
+# <player> albumflow svcfav svc:spotify|qobuz id:<track id> [set:0|1]
+#   the heart for the other services, through their plugins' own API (answers fav:0|1):
+#   Spotify via SpotOn (Liked Songs of the player's SpotOn account), Qobuz via its plugin
+#   (favourite tracks of the player's Qobuz account). error:... when the plugin or call fails.
+sub _svcFav {
+	my $request = shift;
+	my $client  = $request->client;
+
+	my $svc = $request->getParam('svc') || '';
+	my $id  = $request->getParam('id');
+	my $set = $request->getParam('set');
+	if (!defined $id || (defined $set && $set !~ /^[01]$/)
+		|| !($svc eq 'spotify' ? $id =~ /^[0-9A-Za-z]{10,40}$/ : $svc eq 'qobuz' ? $id =~ /^\d+$/ : 0)) {
+		$request->setStatusBadParams;
+		return;
+	}
+
+	my $done = sub {
+		my ($fav, $err) = @_;
+		if ($err) { $request->addResult(error => $err) }
+		else      { $request->addResult(fav => $fav ? 1 : 0) }
+		$request->setStatusDone;
+	};
+
+	$request->setStatusProcessing;
+
+	if ($svc eq 'spotify') {
+		my $api = 'Plugins::SpotOn::API::SpClient';
+		return $done->(undef, 'SpotOn not available') unless $api->can('checkTracks') && $api->can('saveTracks');
+		my $sp  = preferences('plugin.spoton');
+		my $acc = $sp->client($client)->get('activeAccount') || $sp->get('activeAccount');
+		return $done->(undef, 'No SpotOn account') unless $acc;
+		my $uri = "spotify:track:$id";
+		my $remember = sub {
+			# SpotOn's own like menu caches the state for 60 s: keep it in step
+			eval { Slim::Utils::Cache->new('spoton', 4)->set("spoton_liked_${acc}_$id", $_[0] ? 1 : 0, 60) };
+		};
+		if (defined $set) {
+			my $method = $set ? 'saveTracks' : 'removeTracks';
+			$api->$method($acc, [$uri], sub {
+				my (undef, $err) = @_;
+				return $done->(undef, 'Spotify request failed') if $err;
+				$remember->($set);
+				$done->($set);
+			});
+			return;
+		}
+		$api->checkTracks($acc, [$uri], sub {
+			my ($res, $err) = @_;
+			return $done->(undef, 'Spotify request failed') if $err;
+			my $fav = ref $res eq 'ARRAY' && $res->[0] ? 1 : 0;
+			$remember->($fav);
+			$done->($fav);
+		});
+		return;
+	}
+
+	# Qobuz
+	my $api = eval { Plugins::Qobuz::Plugin::getAPIHandler($client) };
+	return $done->(undef, 'Qobuz not available') unless $api && $api->can('getUserFavoriteStatus');
+	if (defined $set) {
+		my $method = $set ? 'createFavorite' : 'deleteFavorite';
+		$api->$method(sub {
+			my $r = shift;
+			return $done->(undef, 'Qobuz request failed') unless $r && ref $r eq 'HASH' && !$r->{error} && ($r->{status} || '') ne 'error';
+			$done->($set);
+		}, { track_ids => $id });
+		return;
+	}
+	$api->getUserFavoriteStatus(sub {
+		my $r = shift;
+		return $done->(undef, 'Qobuz request failed') unless $r && ref $r eq 'HASH';
+		$done->($r->{status} ? 1 : 0);
+	}, { type => 'track', item_id => $id });
 }
 
 # <player> albumflow tidalai ids:<id,id,...>
